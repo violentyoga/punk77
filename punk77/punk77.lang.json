@@ -1,0 +1,36 @@
+{
+    "partials": {
+        "pagination": {
+            "prev": "← older",
+            "next":  "newer →"
+        }
+    },
+    "post": {
+        "publishedBy":     "by ",
+        "lastUpdatedDate": "updated ",
+        "previousPost":    "← previous",
+        "nextPost":        "next →",
+        "relatedPosts":    "see also",
+        "tags":            "tags"
+    },
+    "page": {
+        "publishedBy":     "by ",
+        "lastUpdatedDate": "updated ",
+        "childPages":      "pages"
+    },
+    "tags": {
+        "tagsPageTitle": "tags",
+        "post": {
+            "1":       "post",
+            "default": "posts"
+        }
+    },
+    "author": {
+        "visitWebsite": "website"
+    },
+    "error": {
+        "404":     "404",
+        "message": "page not found.",
+        "button":  "← home"
+    }
+}

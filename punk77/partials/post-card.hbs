@@ -1,0 +1,36 @@
+{{!
+    post-card.hbs
+    ─────────────────────────────────────────────────────────
+    Matches theleo.zone's listing style exactly:
+
+      Mar 29, 2026  I Made a Terminal Pager
+      Apr 11, 2025  scripting movie scripts
+
+    Date is optional (controlled by showDateOnIndex).
+    Excerpt is optional (controlled by showExcerptOnIndex).
+    Tags appear as inline labels if enabled.
+    ─────────────────────────────────────────────────────────
+}}
+<article class="post-card">
+    <div class="post-card__row">
+
+        {{#if @config.custom.showDateOnIndex}}
+            <time class="post-card__date" datetime="{{date createdAt 'YYYY-MM-DDTHH:mm'}}">
+                {{date createdAt @config.custom.dateFormat}}
+            </time>
+        {{/if}}
+
+        <h2 class="post-card__title">
+            <a href="{{url}}">{{title}}</a>
+        </h2>
+
+    </div>
+
+    {{#if @config.custom.showExcerptOnIndex}}
+        {{#if hasCustomExcerpt}}
+            <div class="post-card__excerpt">{{{excerpt}}}</div>
+        {{else}}
+            <p class="post-card__excerpt">{{excerpt}}</p>
+        {{/if}}
+    {{/if}}
+</article>

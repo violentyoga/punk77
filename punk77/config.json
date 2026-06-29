@@ -1,0 +1,532 @@
+{
+    "name": "Punk77",
+    "version": "1.0.0.0",
+    "author": "Inspired by theleo.zone by Leo Robinovitch",
+    "renderer": {
+        "relatedPostsNumber": 4,
+        "renderRelatedPosts": true,
+        "renderSimilarPosts": false,
+        "renderPrevNextPosts": true,
+        "createContentStructure": true,
+        "includeFeaturedInPosts": true,
+        "tagsIncludeFeaturedInPosts": true,
+        "authorsIncludeFeaturedInPosts": true,
+        "featuredPostsNumber": 5,
+        "tagsFeaturedPostsNumber": 0,
+        "authorsFeaturedPostsNumber": 0,
+        "createTagPages": true,
+        "createAuthorPages": true,
+        "createTagsList": true,
+        "create404page": true,
+        "createSearchPage": true,
+        "customHTML": {
+            "beforePost": "Before every post",
+            "afterPost": "After every post",
+            "beforePage": "Before every page",
+            "afterPage": "After every page"
+        }
+    },
+    "supportedFeatures": {
+        "blockEditor": true,
+        "tagsList": true,
+        "tagPages": true,
+        "tagImages": false,
+        "authorPages": true,
+        "authorImages": false,
+        "searchPage": true,
+        "errorPage": true,
+        "customSearch": true,
+        "customComments": true,
+        "embedConsents": true,
+        "pages": true
+    },
+    "menus": {
+        "mainMenu": "Main menu"
+    },
+    "config": [
+        {
+            "name": "logo",
+            "label": "Site logo (optional)",
+            "note": "If set, shown instead of site title text.",
+            "value": "",
+            "type": "upload",
+            "upload": true
+        },
+        {
+            "name": "postsPerPage",
+            "label": "Posts per page",
+            "value": 20,
+            "type": "number"
+        },
+        {
+            "name": "tagsPostsPerPage",
+            "label": "Tag posts per page",
+            "value": 20,
+            "type": "number"
+        },
+        {
+            "name": "authorsPostsPerPage",
+            "label": "Author posts per page",
+            "value": 20,
+            "type": "number"
+        },
+        {
+            "name": "excerptLength",
+            "label": "Excerpt length (words)",
+            "value": 30,
+            "type": "number"
+        }
+    ],
+    "customConfig": [
+        {
+            "name": "separator_appearance",
+            "type": "separator",
+            "label": "Appearance",
+            "group": "Appearance",
+            "size": "big"
+        },
+        {
+            "name": "colorScheme",
+            "label": "Colour scheme",
+            "group": "Appearance",
+            "note": "punk-light: white bg, dark text, blue links.",
+            "value": "punk-light",
+            "type": "select",
+            "options": [
+                {
+                    "label": "Punk Light (default \u2014 white bg, black text)",
+                    "value": "punk-light"
+                },
+                {
+                    "label": "Punk Dark (black bg, white text)",
+                    "value": "punk-dark"
+                },
+                {
+                    "label": "Cream (warm off-white)",
+                    "value": "cream"
+                },
+                {
+                    "label": "Terminal Green (black bg, green text)",
+                    "value": "terminal-green"
+                },
+                {
+                    "label": "Newsprint (grey bg)",
+                    "value": "newsprint"
+                }
+            ]
+        },
+        {
+            "name": "fontBody",
+            "label": "Body font",
+            "group": "Appearance",
+            "note": "Font used for all body text and navigation.",
+            "value": "system-serif",
+            "type": "select",
+            "options": [
+                {
+                    "label": "System serif (default)",
+                    "value": "system-serif"
+                },
+                {
+                    "label": "System monospace",
+                    "value": "system-mono"
+                },
+                {
+                    "label": "System sans-serif",
+                    "value": "system-sans"
+                },
+                {
+                    "label": "IBM Plex Mono (Google Fonts)",
+                    "value": "ibm-plex-mono"
+                },
+                {
+                    "label": "Inconsolata (Google Fonts)",
+                    "value": "inconsolata"
+                }
+            ]
+        },
+        {
+            "name": "fontTitle",
+            "label": "Site title font",
+            "group": "Appearance",
+            "note": "Font used for the large header site name.",
+            "value": "system-sans",
+            "type": "select",
+            "options": [
+                {
+                    "label": "System sans-serif (default)",
+                    "value": "system-sans"
+                },
+                {
+                    "label": "System serif",
+                    "value": "system-serif"
+                },
+                {
+                    "label": "System monospace",
+                    "value": "system-mono"
+                },
+                {
+                    "label": "IBM Plex Mono (Google Fonts)",
+                    "value": "ibm-plex-mono"
+                }
+            ]
+        },
+        {
+            "name": "fontSize",
+            "label": "Base font size",
+            "group": "Appearance",
+            "note": "Root font size in rem (0.85 to 1.2).",
+            "value": "1",
+            "type": "range",
+            "min": 0.85,
+            "max": 1.2,
+            "step": 0.05
+        },
+        {
+            "name": "contentWidth",
+            "label": "Max content width",
+            "group": "Appearance",
+            "note": "Width of the text column, e.g. 650px or 42rem.",
+            "value": "650px",
+            "type": "text"
+        },
+        {
+            "name": "separator_header",
+            "type": "separator",
+            "label": "Header",
+            "group": "Header",
+            "size": "big"
+        },
+        {
+            "name": "siteTitleOverride",
+            "label": "Site title display override",
+            "group": "Header",
+            "note": "Overrides the site name shown as the big header title.",
+            "value": "",
+            "type": "text"
+        },
+        {
+            "name": "showBreadcrumb",
+            "label": "Show breadcrumb / after title",
+            "group": "Header",
+            "note": "Renders a single / link back home below the site title.",
+            "value": true,
+            "type": "checkbox"
+        },
+        {
+            "name": "headerGithub",
+            "label": "GitHub URL (shown in header nav)",
+            "group": "Header",
+            "note": "e.g. https://github.com/username \u2014 shows as github in nav.",
+            "value": "",
+            "type": "text"
+        },
+        {
+            "name": "showRssInNav",
+            "label": "Show RSS link in header nav",
+            "group": "Header",
+            "value": true,
+            "type": "checkbox"
+        },
+        {
+            "name": "separator_footer",
+            "type": "separator",
+            "label": "Footer",
+            "group": "Footer",
+            "size": "big"
+        },
+        {
+            "name": "footerTagline",
+            "label": "Footer tagline",
+            "group": "Footer",
+            "note": "Small italic text shown below the footer home link.",
+            "value": "measure twice, cut once",
+            "type": "text"
+        },
+        {
+            "name": "footerNote",
+            "label": "Footer custom HTML",
+            "group": "Footer",
+            "note": "Optional extra HTML shown before the home link.",
+            "value": "",
+            "type": "textarea"
+        },
+        {
+            "name": "separator_index",
+            "type": "separator",
+            "label": "Index page",
+            "group": "Index",
+            "size": "big"
+        },
+        {
+            "name": "indexTitle",
+            "label": "Index section heading",
+            "group": "Index",
+            "note": "Heading shown above the post list on the front page.",
+            "value": "writing",
+            "type": "text"
+        },
+        {
+            "name": "showDateOnIndex",
+            "label": "Show date on index listing",
+            "group": "Index",
+            "value": true,
+            "type": "checkbox"
+        },
+        {
+            "name": "dateFormat",
+            "label": "Date format",
+            "group": "Index",
+            "note": "Moment.js format string, e.g. MMM DD, YYYY or YYYY-MM-DD.",
+            "value": "MMM DD, YYYY",
+            "type": "text"
+        },
+        {
+            "name": "showExcerptOnIndex",
+            "label": "Show excerpt below title on index",
+            "group": "Index",
+            "value": false,
+            "type": "checkbox"
+        },
+        {
+            "name": "separator_post",
+            "type": "separator",
+            "label": "Post page",
+            "group": "Post",
+            "size": "big"
+        },
+        {
+            "name": "showFeaturedImage",
+            "label": "Show featured image on post pages",
+            "group": "Post",
+            "value": true,
+            "type": "checkbox"
+        },
+        {
+            "name": "separator_additional",
+            "type": "separator",
+            "label": "Additional",
+            "group": "Additional",
+            "size": "big"
+        },
+        {
+            "name": "faviconUpload",
+            "label": "Upload favicon",
+            "group": "Additional",
+            "note": "Ideal size 32x32 px.",
+            "value": "",
+            "type": "smallupload",
+            "upload": true
+        },
+        {
+            "name": "faviconExtension",
+            "label": "Favicon format",
+            "group": "Additional",
+            "value": "image/x-icon",
+            "type": "select",
+            "options": [
+                {
+                    "label": ".ico",
+                    "value": "image/x-icon"
+                },
+                {
+                    "label": ".png",
+                    "value": "image/png"
+                }
+            ]
+        }
+    ],
+    "postConfig": [
+        {
+            "name": "displayAuthorBio",
+            "label": "Display author bio",
+            "value": 1,
+            "type": "select",
+            "options": [
+                {
+                    "label": "Enabled",
+                    "value": 1
+                },
+                {
+                    "label": "Disabled",
+                    "value": 0
+                }
+            ]
+        },
+        {
+            "name": "displayRelatedPosts",
+            "label": "Display related posts",
+            "value": 1,
+            "type": "select",
+            "options": [
+                {
+                    "label": "Enabled",
+                    "value": 1
+                },
+                {
+                    "label": "Disabled",
+                    "value": 0
+                }
+            ]
+        }
+    ],
+    "pageConfig": [
+        {
+            "name": "displayAuthorBio",
+            "label": "Display author bio",
+            "value": 0,
+            "type": "select",
+            "options": [
+                {
+                    "label": "Enabled",
+                    "value": 1
+                },
+                {
+                    "label": "Disabled",
+                    "value": 0
+                }
+            ]
+        }
+    ],
+    "tagConfig": [
+        {
+            "name": "displayPostCounter",
+            "label": "Display post count",
+            "value": 1,
+            "type": "select",
+            "options": [
+                {
+                    "label": "Enabled",
+                    "value": 1
+                },
+                {
+                    "label": "Disabled",
+                    "value": 0
+                }
+            ]
+        }
+    ],
+    "authorConfig": [
+        {
+            "name": "displayPostCounter",
+            "label": "Display post count",
+            "value": 1,
+            "type": "select",
+            "options": [
+                {
+                    "label": "Enabled",
+                    "value": 1
+                },
+                {
+                    "label": "Disabled",
+                    "value": 0
+                }
+            ]
+        }
+    ],
+    "files": {
+        "ignoreAssets": [
+            "scss",
+            ".DS_Store",
+            ".map"
+        ],
+        "assetsPath": "assets",
+        "partialsPath": "partials",
+        "responsiveImages": {
+            "contentImages": {
+                "sizes": "(max-width:700px) 100vw, 650px",
+                "dimensions": {
+                    "xs": {
+                        "width": 320,
+                        "height": "auto"
+                    },
+                    "sm": {
+                        "width": 560,
+                        "height": "auto"
+                    },
+                    "md": {
+                        "width": 700,
+                        "height": "auto"
+                    },
+                    "xl": {
+                        "width": 1300,
+                        "height": "auto"
+                    }
+                }
+            },
+            "featuredImages": {
+                "sizes": "(max-width:700px) 100vw, 650px",
+                "dimensions": {
+                    "xs": {
+                        "width": 320,
+                        "height": "auto"
+                    },
+                    "sm": {
+                        "width": 560,
+                        "height": "auto"
+                    },
+                    "md": {
+                        "width": 700,
+                        "height": "auto"
+                    },
+                    "xl": {
+                        "width": 1300,
+                        "height": "auto"
+                    }
+                }
+            },
+            "tagImages": {
+                "sizes": "(max-width:700px) 100vw, 650px",
+                "dimensions": {
+                    "xs": {
+                        "width": 320,
+                        "height": "auto"
+                    },
+                    "sm": {
+                        "width": 560,
+                        "height": "auto"
+                    },
+                    "md": {
+                        "width": 700,
+                        "height": "auto"
+                    }
+                }
+            },
+            "authorImages": {
+                "sizes": "64px",
+                "dimensions": {
+                    "xs": {
+                        "width": 64,
+                        "height": 64
+                    }
+                }
+            },
+            "optionImages": {
+                "sizes": "(max-width:700px) 100vw, 650px",
+                "dimensions": {
+                    "xs": {
+                        "width": 320,
+                        "height": "auto"
+                    },
+                    "sm": {
+                        "width": 560,
+                        "height": "auto"
+                    },
+                    "md": {
+                        "width": 700,
+                        "height": "auto"
+                    }
+                }
+            },
+            "galleryImages": {
+                "sizes": "(max-width:700px) 50vw, 320px",
+                "dimensions": {
+                    "thumbnail": {
+                        "width": 640,
+                        "height": "auto"
+                    }
+                }
+            }
+        }
+    }
+}

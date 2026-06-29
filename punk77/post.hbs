@@ -1,0 +1,153 @@
+{{!
+    post.hbs – Punk77 single post
+    ──────────────────────────────────────────────────────────
+    Matches theleo.zone post pages:
+      - site header
+      - h1 post title
+      - date on its own line
+      - post body (with blockquotes, code, etc.)
+      - optional related posts as plain list
+      - footer
+    ──────────────────────────────────────────────────────────
+}}
+{{> head}}
+
+<div class="page-wrap">
+    {{> site-header}}
+
+    <main class="main" id="main">
+
+        {{#if @customHTML.beforePost}}
+            <div class="custom-html">{{{@customHTML.beforePost}}}</div>
+        {{/if}}
+
+        {{#post}}
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+
+            {{! ── Post header ────────────────────────────────────────── }}
+            <header class="post__header">
+
+                {{! Tag label above title (like theleo.zone post pages) }}
+                {{#if mainTag}}
+                    <p class="post__tag-above">
+                        <a href="{{mainTag.url}}">{{mainTag.name}}</a>
+                    </p>
+                {{/if}}
+
+                <h1 class="post__title" itemprop="name headline">{{title}}</h1>
+
+                <p class="post__meta">
+                    <time class="post__date" datetime="{{date createdAt 'YYYY-MM-DDTHH:mm'}}" itemprop="datePublished">
+                        {{date createdAt @config.custom.dateFormat}}
+                    </time>
+                    {{#author}}
+                        <span class="post__meta-sep" aria-hidden="true"> · </span>
+                        <span class="post__by">{{ translate 'post.publishedBy' }}</span><a class="post__author" href="{{url}}" rel="author" itemprop="author">{{name}}</a>
+                    {{/author}}
+                    {{#if modifiedAt}}
+                        <span class="post__meta-sep" aria-hidden="true"> · </span>
+                        <span class="post__updated">{{ translate 'post.lastUpdatedDate' }}<time datetime="{{date modifiedAt 'YYYY-MM-DDTHH:mm'}}">{{date modifiedAt @config.custom.dateFormat}}</time></span>
+                    {{/if}}
+                </p>
+
+                {{#if tags}}
+                    <ul class="post__tags" aria-label="{{ translate 'post.tags' }}">
+                        {{#each tags}}
+                            <li><a class="post__tag" href="{{url}}">#{{name}}</a></li>
+                        {{/each}}
+                    </ul>
+                {{/if}}
+
+            </header>
+
+            {{! ── Featured image ────────────────────────────────────── }}
+            {{#if @config.custom.showFeaturedImage}}
+                {{#featuredImage}}
+                    {{#if url}}
+                        <figure class="post__featured-image" itemprop="image">
+                            <img
+                                src="{{url}}"
+                                {{#if @config.site.responsiveImages}}
+                                    {{responsiveImageAttributes 'featuredImage' srcset sizes}}
+                                {{/if}}
+                                {{lazyload "eager"}}
+                                height="{{height}}"
+                                width="{{width}}"
+                                alt="{{alt}}">
+                            {{#checkIfAny caption credits}}
+                                <figcaption>{{caption}}{{#if caption}}{{#if credits}} · {{/if}}{{/if}}{{credits}}</figcaption>
+                            {{/checkIfAny}}
+                        </figure>
+                    {{/if}}
+                {{/featuredImage}}
+            {{/if}}
+
+            {{! ── Post body ─────────────────────────────────────────── }}
+            <div class="post__body" id="post-entry" itemprop="articleBody">
+                {{{text}}}
+            </div>
+
+            {{! ── Author bio ─────────────────────────────────────────── }}
+            {{#if @config.post.displayAuthorBio}}
+                {{#author}}
+                    <aside class="author-bio">
+                        {{#if avatar}}
+                            <img class="author-bio__avatar" src="{{avatarImage.url}}" {{lazyload "lazy"}} alt="{{avatarImage.alt}}" height="{{avatarImage.height}}" width="{{avatarImage.width}}">
+                        {{/if}}
+                        <div class="author-bio__info">
+                            <p class="author-bio__name"><a href="{{url}}">{{name}}</a></p>
+                            {{#if description}}<div class="author-bio__desc">{{{description}}}</div>{{/if}}
+                            {{#if website}}<a class="author-bio__site" href="{{website}}" rel="noopener noreferrer">{{ translate 'author.visitWebsite' }}</a>{{/if}}
+                        </div>
+                    </aside>
+                {{/author}}
+            {{/if}}
+
+            {{! ── Prev / Next ─────────────────────────────────────────── }}
+            {{#checkIfAny ../previousPost ../nextPost}}
+                <nav class="post-nav" aria-label="Post navigation">
+                    {{#../previousPost}}
+                        <a class="post-nav__link post-nav__link--prev" href="{{url}}" rel="prev">
+                            {{ translate 'post.previousPost' }}
+                            <span class="post-nav__title">{{title}}</span>
+                        </a>
+                    {{/../previousPost}}
+                    {{#../nextPost}}
+                        <a class="post-nav__link post-nav__link--next" href="{{url}}" rel="next">
+                            {{ translate 'post.nextPost' }}
+                            <span class="post-nav__title">{{title}}</span>
+                        </a>
+                    {{/../nextPost}}
+                </nav>
+            {{/checkIfAny}}
+
+            {{! ── Related posts ────────────────────────────────────────── }}
+            {{#if @config.post.displayRelatedPosts}}
+                {{#if ../relatedPosts}}
+                    <section class="related-posts">
+                        <h2 class="related-posts__heading">{{ translate 'post.relatedPosts' }}</h2>
+                        <ul class="related-posts__list">
+                            {{#each ../relatedPosts}}
+                                <li>
+                                    <a href="{{url}}">{{title}}</a>
+                                    <time class="related-posts__date" datetime="{{date createdAt 'YYYY-MM-DDTHH:mm'}}">{{date createdAt @config.custom.dateFormat}}</time>
+                                </li>
+                            {{/each}}
+                        </ul>
+                    </section>
+                {{/if}}
+            {{/if}}
+
+        </article>
+        {{/post}}
+
+        {{{@commentsCustomCode}}}
+
+        {{#if @customHTML.afterPost}}
+            <div class="custom-html">{{{@customHTML.afterPost}}}</div>
+        {{/if}}
+
+    </main>
+
+    {{> footer}}
+</div>

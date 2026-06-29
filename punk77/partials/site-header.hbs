@@ -1,0 +1,52 @@
+{{!
+    site-header.hbs
+    ───────────────────────────────────────────────────────────
+    Mirrors theleo.zone exactly:
+
+      THE LEO ZONE                    ← big bold site title, links home
+      /                               ← optional breadcrumb "/"
+      home  github  about  rss        ← flat inline nav
+
+    The site title and the "/" breadcrumb both link to @website.url.
+    ───────────────────────────────────────────────────────────
+}}
+<header class="site-header">
+    <div class="site-header__inner">
+
+        {{! Big site title }}
+        <p class="site-header__title">
+            <a href="{{@website.url}}">
+                {{#if @config.custom.siteTitleOverride}}
+                    {{@config.custom.siteTitleOverride}}
+                {{else}}
+                    {{@website.name}}
+                {{/if}}
+            </a>
+        </p>
+
+        {{! Breadcrumb "/" — theleo.zone style }}
+        {{#if @config.custom.showBreadcrumb}}
+            <p class="site-header__breadcrumb">
+                <a href="{{@website.url}}">/</a>
+            </p>
+        {{/if}}
+
+        {{! Inline navigation }}
+        <nav class="site-nav" aria-label="Primary navigation">
+            {{#if menus.mainMenu}}
+                {{> menu menus.mainMenu}}
+            {{/if}}
+
+            {{! Optional GitHub link inserted into nav }}
+            {{#if @config.custom.headerGithub}}
+                <a class="site-nav__extra" href="{{@config.custom.headerGithub}}" rel="noopener noreferrer">github</a>
+            {{/if}}
+
+            {{! Optional RSS link }}
+            {{#if @config.custom.showRssInNav}}
+                <a class="site-nav__extra" href="{{@website.url}}feed.xml">rss</a>
+            {{/if}}
+        </nav>
+
+    </div>
+</header>

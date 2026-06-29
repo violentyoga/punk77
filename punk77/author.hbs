@@ -1,0 +1,29 @@
+{{> head}}
+<div class="page-wrap">
+    {{> site-header}}
+    <main class="main" id="main">
+        {{#author}}
+        <header class="archive-header">
+            <p class="archive-header__label">author</p>
+            <div class="archive-header__author-row">
+                {{#if avatar}}<img class="archive-header__avatar" src="{{avatarImage.url}}" {{lazyload "eager"}} alt="{{avatarImage.alt}}" height="{{avatarImage.height}}" width="{{avatarImage.width}}">{{/if}}
+                <div>
+                    <h1 class="archive-header__title">{{name}}{{#if authorViewConfig.displayPostCounter}} <span class="archive-header__count">({{postsNumber}})</span>{{/if}}</h1>
+                    {{#if description}}<div class="archive-header__desc">{{{description}}}</div>{{/if}}
+                    {{#if email}}<p><a href="mailto:{{email}}">{{email}}</a></p>{{/if}}
+                    {{#if website}}<p><a href="{{website}}" rel="noopener noreferrer">{{ translate 'author.visitWebsite' }}</a></p>{{/if}}
+                </div>
+            </div>
+        </header>
+        {{/author}}
+        {{#if posts}}
+            <ol class="post-list">
+                {{#each posts}}<li class="post-list__item">{{> post-card}}</li>{{/each}}
+            </ol>
+        {{else}}
+            <p class="empty-notice">no posts found.</p>
+        {{/if}}
+        {{> pagination}}
+    </main>
+    {{> footer}}
+</div>

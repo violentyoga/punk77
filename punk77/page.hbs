@@ -1,0 +1,74 @@
+{{> head}}
+
+<div class="page-wrap">
+    {{> site-header}}
+
+    <main class="main" id="main">
+
+        {{#if @customHTML.beforePage}}
+            <div class="custom-html">{{{@customHTML.beforePage}}}</div>
+        {{/if}}
+
+        {{#page}}
+        <article class="post post--page">
+
+            <header class="post__header">
+                <h1 class="post__title">{{title}}</h1>
+                <p class="post__meta">
+                    <time class="post__date" datetime="{{date createdAt 'YYYY-MM-DDTHH:mm'}}">{{date createdAt @config.custom.dateFormat}}</time>
+                    {{#author}}
+                        <span class="post__meta-sep"> · </span>
+                        <span class="post__by">{{ translate 'page.publishedBy' }}</span><a class="post__author" href="{{url}}" rel="author">{{name}}</a>
+                    {{/author}}
+                    {{#if modifiedAt}}
+                        <span class="post__meta-sep"> · </span>
+                        <span class="post__updated">{{ translate 'page.lastUpdatedDate' }}<time datetime="{{date modifiedAt 'YYYY-MM-DDTHH:mm'}}">{{date modifiedAt @config.custom.dateFormat}}</time></span>
+                    {{/if}}
+                </p>
+            </header>
+
+            {{#if @config.custom.showFeaturedImage}}
+                {{#featuredImage}}
+                    {{#if url}}
+                        <figure class="post__featured-image">
+                            <img src="{{url}}" {{#if @config.site.responsiveImages}}{{responsiveImageAttributes 'featuredImage' srcset sizes}}{{/if}} {{lazyload "eager"}} height="{{height}}" width="{{width}}" alt="{{alt}}">
+                            {{#checkIfAny caption credits}}<figcaption>{{caption}}{{credits}}</figcaption>{{/checkIfAny}}
+                        </figure>
+                    {{/if}}
+                {{/featuredImage}}
+            {{/if}}
+
+            <div class="post__body" id="page-entry">{{{text}}}</div>
+
+            {{#if @config.page.displayAuthorBio}}
+                {{#author}}
+                    <aside class="author-bio">
+                        {{#if avatar}}<img class="author-bio__avatar" src="{{avatarImage.url}}" {{lazyload "lazy"}} alt="{{avatarImage.alt}}" height="{{avatarImage.height}}" width="{{avatarImage.width}}">{{/if}}
+                        <div class="author-bio__info">
+                            <p class="author-bio__name"><a href="{{url}}">{{name}}</a></p>
+                            {{#if description}}<div class="author-bio__desc">{{{description}}}</div>{{/if}}
+                        </div>
+                    </aside>
+                {{/author}}
+            {{/if}}
+
+            {{#if subpages}}
+                <section class="subpages">
+                    <h2>{{ translate 'page.childPages' }}</h2>
+                    <ul>{{> subpages-list}}</ul>
+                </section>
+            {{/if}}
+
+        </article>
+        {{/page}}
+
+        {{{@commentsCustomCode}}}
+
+        {{#if @customHTML.afterPage}}
+            <div class="custom-html">{{{@customHTML.afterPage}}}</div>
+        {{/if}}
+
+    </main>
+
+    {{> footer}}
+</div>

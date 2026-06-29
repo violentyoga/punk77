@@ -1,0 +1,19 @@
+{{> head}}
+<div class="page-wrap">
+    {{> site-header}}
+    <main class="main" id="main">
+        <h1 class="section-heading">{{ translate 'tags.tagsPageTitle' }} <span class="section-heading__count">({{tagsNumber}})</span></h1>
+        {{#if tags}}
+            <ul class="tags-list">
+                {{#each tags}}
+                    <li class="tags-list__item">
+                        <a class="tags-list__link" href="{{url}}">#{{name}}</a>
+                        <span class="tags-list__count">{{postsNumber}}</span>
+                        {{#if description}}<p class="tags-list__desc">{{description}}</p>{{/if}}
+                    </li>
+                {{/each}}
+            </ul>
+        {{/if}}
+    </main>
+    {{> footer}}
+</div>

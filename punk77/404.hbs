@@ -1,0 +1,10 @@
+{{> head}}
+<div class="page-wrap">
+    {{> site-header}}
+    <main class="main main--error" id="main">
+        <h1 class="error-code">{{ translate 'error.404' }}</h1>
+        <p class="error-message">{{ translate 'error.message' }}</p>
+        <a class="error-home" href="{{@website.url}}">{{ translate 'error.button' }}</a>
+    </main>
+    {{> footer}}
+</div>

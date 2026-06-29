@@ -1,0 +1,22 @@
+{{> head}}
+<div class="page-wrap">
+    {{> site-header}}
+    <main class="main" id="main">
+        {{#tag}}
+        <header class="archive-header">
+            <p class="archive-header__label">tag</p>
+            <h1 class="archive-header__title">#{{name}}{{#if tagViewConfig.displayPostCounter}} <span class="archive-header__count">({{postsNumber}})</span>{{/if}}</h1>
+            {{#if description}}<div class="archive-header__desc">{{{description}}}</div>{{/if}}
+        </header>
+        {{/tag}}
+        {{#if posts}}
+            <ol class="post-list">
+                {{#each posts}}<li class="post-list__item">{{> post-card}}</li>{{/each}}
+            </ol>
+        {{else}}
+            <p class="empty-notice">no posts found.</p>
+        {{/if}}
+        {{> pagination}}
+    </main>
+    {{> footer}}
+</div>

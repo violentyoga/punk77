@@ -1,0 +1,27 @@
+{{#if @pagination}}
+    <nav class="pagination" aria-label="Post pagination">
+        {{#checkIf @website.postsOrdering '==' 'desc'}}
+            {{#if @pagination.nextPage}}
+                <a class="pagination__link pagination__link--prev" href="{{@pagination.nextPageUrl}}" rel="prev">
+                    {{ translate 'partials.pagination.prev' }}
+                </a>
+            {{/if}}
+            {{#if @pagination.previousPage}}
+                <a class="pagination__link pagination__link--next" href="{{@pagination.previousPageUrl}}" rel="next">
+                    {{ translate 'partials.pagination.next' }}
+                </a>
+            {{/if}}
+        {{else}}
+            {{#if @pagination.previousPage}}
+                <a class="pagination__link pagination__link--prev" href="{{@pagination.previousPageUrl}}" rel="prev">
+                    {{ translate 'partials.pagination.prev' }}
+                </a>
+            {{/if}}
+            {{#if @pagination.nextPage}}
+                <a class="pagination__link pagination__link--next" href="{{@pagination.nextPageUrl}}" rel="next">
+                    {{ translate 'partials.pagination.next' }}
+                </a>
+            {{/if}}
+        {{/checkIf}}
+    </nav>
+{{/if}}

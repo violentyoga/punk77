@@ -1,0 +1,49 @@
+{{!
+    index.hbs – Punk77 front page
+    ──────────────────────────────────────────────────────────
+    Layout mirrors theleo.zone: big site title → nav → h1 section
+    heading → flat date+title post rows → footer.
+
+    The index page IS the "about" page experience per the brief.
+    ──────────────────────────────────────────────────────────
+}}
+{{> head}}
+
+<div class="page-wrap">
+    {{> site-header}}
+
+    <main class="main" id="main">
+
+        {{! Search bar (search plugin) }}
+        {{#if @customSearchInput}}
+            <div class="search-bar">{{{@customSearchInput}}}</div>
+        {{/if}}
+
+        {{! Section heading — configurable, defaults to "writing" }}
+        <h1 class="section-heading">
+            {{#if @config.custom.indexTitle}}
+                {{@config.custom.indexTitle}}
+            {{else}}
+                writing
+            {{/if}}
+        </h1>
+
+        {{! Post list }}
+        {{#if posts}}
+            <ol class="post-list">
+                {{#each posts}}
+                    <li class="post-list__item">
+                        {{> post-card}}
+                    </li>
+                {{/each}}
+            </ol>
+        {{else}}
+            <p class="empty-notice">no posts yet.</p>
+        {{/if}}
+
+        {{> pagination}}
+
+    </main>
+
+    {{> footer}}
+</div>

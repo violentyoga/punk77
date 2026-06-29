@@ -1,0 +1,27 @@
+{{!
+    site-footer.hbs
+    ───────────────────────────────────────────────────────────
+    Mirrors theleo.zone exactly:
+
+      home                ← single link back to index
+      measure twice, cut once   ← optional italic tagline
+
+    ───────────────────────────────────────────────────────────
+}}
+<footer class="site-footer">
+    <div class="site-footer__inner">
+
+        {{#if @config.custom.footerNote}}
+            <div class="site-footer__note">{{{@config.custom.footerNote}}}</div>
+        {{/if}}
+
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+            <a href="{{@website.url}}">home</a>
+        </nav>
+
+        {{#if @config.custom.footerTagline}}
+            <p class="site-footer__tagline">{{@config.custom.footerTagline}}</p>
+        {{/if}}
+
+    </div>
+</footer>

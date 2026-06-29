@@ -1,0 +1,11 @@
+{{! Flat inline nav links — no nested lists in Punk77 header }}
+{{#each items}}
+    <a
+        class="site-nav__link{{#if active}} site-nav__link--active{{/if}}"
+        href="{{menuUrl}}"
+        {{#if title}}title="{{title}}"{{/if}}
+        {{#if target}}target="{{target}}"{{/if}}
+        {{#if rel}}rel="{{rel}}"{{/if}}>
+        {{label}}
+    </a>
+{{/each}}
